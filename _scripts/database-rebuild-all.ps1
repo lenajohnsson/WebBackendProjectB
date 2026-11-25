@@ -1,6 +1,7 @@
 # För att göra .ps1-filen körbar, kör följande kommando i PowerShell (Behöver bara köras första gången):
 # Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
+
 #If EFC tools needs update use:
 #dotnet tool update --global dotnet-ef
 
@@ -12,26 +13,23 @@
 # .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppRazor
 # .\database-rebuild-all.ps1 sql-music sqlserver docker dbo ../AppMvc
 
-# Exit immediately if any command fails
-$ErrorActionPreference = "Stop"
-
 param(
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$DatabaseName,
     
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [ValidateSet("sqlserver", "mysql", "postgresql")]
     [string]$DatabaseType,
     
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [ValidateSet("docker", "azure", "loopia")]
     [string]$DeploymentTarget,
     
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [ValidateSet("root", "dbo", "supusr", "usr", "gstusr")]
     [string]$UserLevel,
     
-    [Parameter(Mandatory=$true)]
+    [Parameter(Mandatory = $true)]
     [string]$AppSettingsFolder
 )
 
