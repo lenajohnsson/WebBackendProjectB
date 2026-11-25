@@ -1,17 +1,21 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using AppMvc.Models;
+using Services.Interfaces;
 
 namespace AppMvc.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
-    {
-        return View();
-    }
+    readonly ILogger<HomeController> _logger;
+    readonly IAdminService _service;
 
-    public IActionResult Privacy()
+    public HomeController(ILogger<HomeController> logger, IAdminService service)
+    {
+        _logger = logger;
+        _service = service;
+    }
+    public async Task<IActionResult> Index()
     {
         return View();
     }
