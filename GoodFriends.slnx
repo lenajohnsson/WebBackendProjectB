@@ -8,5 +8,4 @@
   <Project Path="Services\Services.csproj" />
   <Project Path="AppMvc/AppMvc.csproj" />
   <Project Path="AppRazor/AppRazor.csproj" />
-  <Project Path="AppWebApi\AppWebApi.csproj" />
 </Solution>
