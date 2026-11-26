@@ -33,14 +33,12 @@ builder.Services.AddScoped<AdminDbRepos>();
 builder.Services.AddScoped<AddressesDbRepos>();
 builder.Services.AddScoped<FriendsDbRepos>();
 builder.Services.AddScoped<QuotesDbRepos>();
-builder.Services.AddScoped<LoginDbRepos>();
 builder.Services.AddScoped<PetsDbRepos>();
 
 builder.Services.AddScoped<IAdminService, AdminServiceDb>();
 builder.Services.AddScoped<IAddressesService, AddressesServiceDb>();
 builder.Services.AddScoped<IFriendsService, FriendsServiceDb>();
 builder.Services.AddScoped<IQuotesService, QuotesServiceDb>();
-builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IPetsService, PetsServiceDb>();
 
 var app = builder.Build();

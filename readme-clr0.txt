@@ -9,7 +9,7 @@ To create the AppWebApi
    ./database-rebuild-all.sh sql-friends postgresql docker dbo ../AppWebApi
    
    Windows
-   ./database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppWebApi
+   ./database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppRazor
    ./database-rebuild-all.ps1 sql-friends mysql docker dbo ../AppWebApi
    ./database-rebuild-all.ps1 sql-friends postgresql docker dbo ../AppWebApi
 

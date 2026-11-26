@@ -39,7 +39,7 @@ public class LoginService : ILoginService
             _usrSession.Item.JwtToken = _jtwEncryptions.CreateToken(_usrSession.Item.UserRole, userClaims);
 
 #if DEBUG
-            //For test only, decypt the JWT token and compare.
+            //For test only, decrypt the JWT token and compare.
             var claims = _jtwEncryptions.GetClaimsFromToken(_usrSession.Item.JwtToken.EncryptedToken);
             if (claims["UserId"] != _usrSession.Item.UserId.ToString()) throw new InvalidOperationException("JWT token decryption failed - UserId mismatch");
 #endif
