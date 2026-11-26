@@ -52,9 +52,6 @@ public class AdminDbRepos
 
     public async Task<ResponseItemDto<GstUsrInfoAllDto>> SeedAsync(int nrOfItems)
     {
-        //First of all make sure the database is cleared from all seeded data
-        await RemoveSeedAsync(true);
-
         //Create a seeder
         var fn = Path.GetFullPath(_seedSource);
         var seeder = new SeedGenerator(fn);
@@ -185,7 +182,7 @@ public class AdminDbRepos
     public async Task<ResponseItemDto<UsrInfoDto>> SeedUsersAsync(int nrOfUsers, int nrOfSuperUsers, int nrOfDbOwners)
     {
         _logger.LogInformation($"Seeding {nrOfUsers} users and {nrOfSuperUsers} superusers");
-        
+
         //First delete all existing users
         foreach (var u in _dbContext.Users)
             _dbContext.Users.Remove(u);

@@ -1,0 +1,26 @@
+﻿@page
+@model SeedModel
+@{
+    ViewData[index: "Title"] = "Seed";
+}
+
+<div>
+    <h2>Seeda vänner</h2>
+
+    <p>
+        Databasen innehåller just nu @Model.NrOfFriends vänner.
+    </p>
+
+    <div>
+        <form method="post">
+            <div>
+                <label for="nrItems">Antal vänner att seeda</label>
+                <input asp-for="NrOfItemsToSeed" value="@Model.NrOfItemsToSeed">
+                <span asp-validation-for="NrOfItemsToSeed"></span>
+                <label for="removeSeeds">Rensa innan seedning</label>
+                <input asp-for="RemoveSeeds" type="checkbox">
+            </div>
+            <button type="submit">Seeda</button>
+        </form>
+    </div>
+</div>
