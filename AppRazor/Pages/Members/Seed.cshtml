@@ -4,21 +4,23 @@
     ViewData[index: "Title"] = "Seed";
 }
 
-<div>
+<div class="page-content">
     <h2>Seeda vänner</h2>
 
     <p>
-        Databasen innehåller just nu @Model.NrOfFriends vänner.
+        Databasen innehåller just nu <span class="medium-text">@Model.NrOfFriends</span> vänner.
     </p>
 
     <div>
         <form method="post">
-            <div>
+            <div class="mb-3">
                 <label for="nrItems">Antal vänner att seeda</label>
-                <input asp-for="NrOfItemsToSeed" value="@Model.NrOfItemsToSeed">
+                <input asp-for="NrOfItemsToSeed" value="@Model.NrOfItemsToSeed" class="input-box">
                 <span asp-validation-for="NrOfItemsToSeed"></span>
+            </div>
+            <div class="mb-4">
                 <label for="removeSeeds">Rensa innan seedning</label>
-                <input asp-for="RemoveSeeds" type="checkbox">
+                <input asp-for="RemoveSeeds" type="checkbox" class="form-check-input">
             </div>
             <button type="submit">Seeda</button>
         </form>
