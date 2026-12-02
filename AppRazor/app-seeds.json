@@ -179,17 +179,17 @@
   ],
   "Addresses": [
     {
-      "jsonCountry": "Sweden",
+      "jsonCountry": "Sverige",
       "jsonStreets": "Svedjevägen, Ringvägen, Vasagatan, Odenplan, Birger Jarlsgatan, Äppelviksvägen, Kvarnbacksvägen",
       "jsonCities": "Stockholm, Göteborg, Malmö, Uppsala, Linköping, Örebro"
     },
     {
-      "jsonCountry": "Norway",
+      "jsonCountry": "Norge",
       "jsonStreets": "Bygdoy alle, Frognerveien, Pilestredet, Vidars gate, Sågveien, Toftes gate, Gardeveiend",
       "jsonCities": "Oslo, Bergen, Trondheim, Stavanger, Dramen"
     },
     {
-      "jsonCountry": "Denmark",
+      "jsonCountry": "Danmark",
       "jsonStreets": "Rolighedsvej, Fensmarkgade, Svanevej, Gröndalsvej, Githersgade, Classensgade, Moltekesvej",
       "jsonCities": "Köpenhamn, Århus, Odense, Aahlborg, Esbjerg"
     },
