@@ -1,7 +1,5 @@
-using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Models;
 using Services.Interfaces;
 
 namespace AppRazor.Pages
@@ -11,8 +9,8 @@ namespace AppRazor.Pages
     {
         readonly IAdminService _service;
         readonly IAddressesService _addressesService;
-        public Models.DTO.GstUsrInfoAllDto Info { get; set; }
-        public List<CountryCount> CountryCounts { get; set; }
+        public Models.DTO.GstUsrInfoAllDto? Info { get; set; }
+        public List<CountryCount>? CountryCounts { get; set; }
 
         public FriendsOverviewModel(IAdminService service, IAddressesService addressesService)
         {

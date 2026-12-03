@@ -7,13 +7,16 @@
 <div class="page-content">
     <div>
         <h2 class="mb-3">Vänner per land</h2>
-        @if (Model.CountryCounts.Count == 0)
+        @if (Model.CountryCounts == null || Model.CountryCounts.Count == 0)
         {
             <p>Inga vänner</p>
         }
-        @foreach (var cc in Model.CountryCounts)
+        @if (Model.CountryCounts != null)
         {
-            <p class="mb-2">@cc.Country @cc.Count stycken vänner</p>
+            @foreach (var cc in Model.CountryCounts)
+            {
+                <p class="mb-2">@cc.Country @cc.Count stycken vänner</p>
+            }
         }
     </div>
 </div>
