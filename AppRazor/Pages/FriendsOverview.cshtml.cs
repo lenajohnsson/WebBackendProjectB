@@ -4,35 +4,35 @@ using Services.Interfaces;
 
 namespace AppRazor.Pages
 {
-    public record CountryCount(string Country, int Count);
+    public record CountryFriendCount(string Country, int FriendCount);
     public class FriendsOverviewModel : PageModel
     {
         readonly IAdminService _service;
-        readonly IAddressesService _addressesService;
+        readonly IFriendsService _friendsService;
         public Models.DTO.GstUsrInfoAllDto? Info { get; set; }
-        public List<CountryCount>? CountryCounts { get; set; }
+        public List<CountryFriendCount>? CountryFriendCounts { get; set; }
 
-        public FriendsOverviewModel(IAdminService service, IAddressesService addressesService)
+        public FriendsOverviewModel(IAdminService service, IFriendsService friendsService)
         {
             _service = service;
-            _addressesService = addressesService;
+            _friendsService = friendsService;
         }
 
         public async Task<IActionResult> OnGetAsync()
         {
             Info = (await _service.GuestInfoAsync()).Item;
-            CountryCounts = await CountryCountsAsync();
+            CountryFriendCounts = await GetFriendCountsByCountryAsync();
             return Page();
         }
 
-        private async Task<List<CountryCount>> CountryCountsAsync()
+        private async Task<List<CountryFriendCount>> GetFriendCountsByCountryAsync()
         {
-            var first = await _addressesService.ReadAddressesAsync(true, true, null, 0, 1);
-            var all = await _addressesService.ReadAddressesAsync(true, true, null, 0, first.DbItemsCount);
+            var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
 
-            return all.PageItems
-                .GroupBy(a => a.Country)
-                .Select(c => new CountryCount(c.Key, c.Count()))
+            return allFriends.PageItems
+                .Where(f => f.Address != null)
+                .GroupBy(f => f.Address.Country)
+                .Select(c => new CountryFriendCount(c.Key, c.Count()))
                 .OrderBy(cc => cc.Country)
                 .ToList();
         }
