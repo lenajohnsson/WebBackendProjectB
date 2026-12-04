@@ -7,13 +7,13 @@ namespace AppMvc.Controllers;
 
 public class HomeController : Controller
 {
-    readonly IAddressesService _addressesService;
     readonly IAdminService _service;
+    readonly IFriendsService _friendsService;
 
-    public HomeController(IAddressesService addressesService, IAdminService service)
+    public HomeController(IAdminService service, IFriendsService friendsService)
     {
-        _addressesService = addressesService;
         _service = service;
+        _friendsService = friendsService;
     }
     public async Task<IActionResult> Index()
     {
@@ -25,20 +25,48 @@ public class HomeController : Controller
         var viewModel = new FriendsOverviewViewModel()
         {
             Info = (await _service.GuestInfoAsync()).Item,
-            CountryCounts = await CountryCountsAsync()
+            CountryFriendCounts = await GetFriendCountsByCountryAsync()
         };
         return View(viewModel);
     }
 
-    private async Task<List<CountryCount>> CountryCountsAsync()
+    public async Task<IActionResult> FriendsPetsCities(string? country)
     {
-        var first = await _addressesService.ReadAddressesAsync(true, true, null, 0, 1);
-        var all = await _addressesService.ReadAddressesAsync(true, true, null, 0, first.DbItemsCount);
+        var viewModel = new FriendsPetsCitiesViewModel()
+        {
+            Info = (await _service.GuestInfoAsync()).Item,
+            Country = country,
+            CityCounts = await GetFriendPetCountsByCityAsync(country)
+        };
+        return View(viewModel);
+    }
 
-        return all.PageItems
-            .GroupBy(a => a.Country)
-            .Select(c => new CountryCount(c.Key, c.Count()))
+    private async Task<List<CountryFriendCount>> GetFriendCountsByCountryAsync()
+    {
+        var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
+
+        return allFriends.PageItems
+            .Where(f => f.Address != null)
+            .GroupBy(f => f.Address.Country)
+            .Select(c => new CountryFriendCount(c.Key, c.Count()))
             .OrderBy(cc => cc.Country)
+            .ToList();
+    }
+
+    private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string? country)
+    {
+        var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
+
+        return allFriends.PageItems
+            .Where(f => f.Address != null &&
+                        string.Equals(f.Address.Country, country, StringComparison.OrdinalIgnoreCase))
+            .GroupBy(a => a.Address.City)
+            .Select(c => new CityCount(
+                City: c.Key,
+                FriendCount: c.Count(),
+                PetCount: c.Sum(f => f.Pets?.Count ?? 0)
+            ))
+            .OrderBy(cc => cc.City)
             .ToList();
     }
 

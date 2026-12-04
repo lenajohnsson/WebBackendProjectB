@@ -5,17 +5,20 @@
 
 <div class="page-content">
     <div>
-        <h2 class="mb-3">Vänner per land</h2>
-        @if (Model.CountryCounts == null || Model.CountryCounts.Count == 0)
+        <h2 class="mb-3">Vänner i Norden</h2>
+        @if (Model.CountryFriendCounts == null || Model.CountryFriendCounts.Count == 0)
         {
             <p>Inga vänner</p>
         }
-        @if (Model.CountryCounts != null)
+        @if (Model.CountryFriendCounts != null)
         {
-            @foreach (var cc in Model.CountryCounts)
+            @foreach (var countryFriend in Model.CountryFriendCounts)
             {
-                <p class="mb-2">@cc.Country @cc.Count stycken vänner</p>
+                <p class="mb-2"><a asp-controller="Home"
+                                   asp-action="FriendsPetsCities"
+                                   asp-route-country="@countryFriend.Country">@countryFriend.Country</a>
+                    @countryFriend.FriendCount stycken vänner</p>
+                }
             }
-        }
+        </div>
     </div>
-</div>

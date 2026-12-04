@@ -1,0 +1,27 @@
+@model AppMvc.Models.FriendsPetsCitiesViewModel
+@{
+    ViewData[index: "Title"] = $"Cities in {Model.Country}";
+}
+
+<div>
+    <h2 class="mb-3">Vänner och husdjur i @Model.Country</h2>
+
+    @if (Model.CityCounts == null || Model.CityCounts.Count == 0)
+    {
+        <p>Inga städer hittades</p>
+    }
+    else
+    {
+        @foreach (var city in Model.CityCounts)
+        {
+            @if (@city.FriendCount > 1)
+            {
+                <p class="mb-2">@city.City har @city.FriendCount stycken vänner med sammanlagt @city.PetCount husdjur</p>
+            }
+            @if (@city.FriendCount == 1)
+            {
+                <p class="mb-2">@city.City har @city.FriendCount vän med @city.PetCount husdjur</p>
+            }
+        }
+    }
+</div>
