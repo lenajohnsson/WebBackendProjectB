@@ -30,10 +30,10 @@ namespace AppRazor.Pages
             var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
 
             return allFriends.PageItems
-                .Where(f => f.Address != null)
-                .GroupBy(f => f.Address.Country)
+                .GroupBy(f => f.Address?.Country ?? "Saknar adress")
                 .Select(c => new CountryFriendCount(c.Key, c.Count()))
-                .OrderBy(cc => cc.Country)
+                .OrderBy(cc => cc.Country == "Saknar adress" ? 1 : 0)
+                .ThenBy(cc => cc.Country)
                 .ToList();
         }
     }

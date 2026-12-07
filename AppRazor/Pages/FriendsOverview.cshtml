@@ -15,10 +15,19 @@
         {
             @foreach (var countryFriend in Model.CountryFriendCounts)
             {
-                <p class="mb-2">
-                    <a asp-page="/FriendsPetsCities" asp-route-country="@countryFriend.Country">@countryFriend.Country</a>
-                    @countryFriend.FriendCount stycken vänner
-                </p>
+                @if (@countryFriend.Country != "Saknar adress")
+                {
+                    <p class="mb-2">
+                        <a asp-page="/FriendsPetsCities" asp-route-country="@countryFriend.Country">@countryFriend.Country</a>
+                        @countryFriend.FriendCount stycken vänner
+                    </p>
+                }
+                else
+                {
+                    <p>
+                        @countryFriend.Country @countryFriend.FriendCount stycken vänner
+                    </p>
+                }
             }
         }
     </div>
