@@ -15,14 +15,8 @@ public class FriendController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> ListOfFriends(string? country, int pageNr = 0)
+    public async Task<IActionResult> ListOfFriends(ListOfFriendsViewModel viewModel)
     {
-        var viewModel = new ListOfFriendsViewModel()
-        {
-            Country = country,
-            ThisPageNr = pageNr
-        };
-
         await LoadFriends(viewModel);
 
         await GetCountries(viewModel);
@@ -31,7 +25,7 @@ public class FriendController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> ListOfFriends(ListOfFriendsViewModel viewModel)
+    public async Task<IActionResult> ListOfFriendsPost(ListOfFriendsViewModel viewModel)
     {
         viewModel.ThisPageNr = 0;
 
@@ -39,7 +33,7 @@ public class FriendController : Controller
 
         await GetCountries(viewModel);
 
-        return View(viewModel);
+        return View("ListOfFriends", viewModel);
     }
 
     private async Task LoadFriends(ListOfFriendsViewModel viewModel)
