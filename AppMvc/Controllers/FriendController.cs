@@ -14,6 +14,7 @@ public class FriendController : Controller
         _friendsService = friendsService;
     }
 
+    [HttpGet]
     public async Task<IActionResult> ListOfFriends(string? country, int pageNr = 0)
     {
         var viewModel = new ListOfFriendsViewModel()
@@ -22,52 +23,73 @@ public class FriendController : Controller
             ThisPageNr = pageNr
         };
 
-        var response = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
+        await LoadFriends(viewModel);
 
-        var friends = response.PageItems;
+        await GetCountries(viewModel);
 
-        if (country == "NoAddress")
+        return View(viewModel);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ListOfFriends(ListOfFriendsViewModel viewModel)
+    {
+        viewModel.ThisPageNr = 0;
+
+        await LoadFriends(viewModel);
+
+        await GetCountries(viewModel);
+
+        return View(viewModel);
+    }
+
+    private async Task LoadFriends(ListOfFriendsViewModel viewModel)
+    {
+        var response = await _friendsService.ReadFriendsAsync(viewModel.UseSeeds, false, null, 0, int.MaxValue);
+        viewModel.Friends = response.PageItems;
+
+        if (viewModel.Country == "NoAddress")
         {
-            friends = friends
+            viewModel.Friends = viewModel.Friends
                 .Where(f => f.Address == null)
                 .ToList();
         }
-        else if (!string.IsNullOrWhiteSpace(country))
+        else if (!string.IsNullOrWhiteSpace(viewModel.Country))
         {
-            friends = friends
-                .Where(f => f.Address?.Country == country)
+            viewModel.Friends = viewModel.Friends
+                .Where(f => f.Address?.Country == viewModel.Country)
                 .ToList();
         }
 
-        viewModel.NrOfFriends = friends.Count;
+        viewModel.NrOfFriends = viewModel.Friends.Count;
 
-        friends = friends
-                .Skip(viewModel.ThisPageNr * viewModel.PageSize)
-                .Take(viewModel.PageSize)
-                .ToList();
+        viewModel.Friends = viewModel.Friends
+            .Skip(viewModel.ThisPageNr * viewModel.PageSize)
+            .Take(viewModel.PageSize)
+            .ToList();
 
-        viewModel.Friends = friends;
         UpdatePagination(viewModel);
+    }
 
+    private async Task GetCountries(ListOfFriendsViewModel viewModel)
+    {
+        var response = await _friendsService.ReadFriendsAsync(viewModel.UseSeeds, false, null, 0, int.MaxValue);
         viewModel.Countries = response.PageItems
-                .Where(f => f?.Address?.Country != null)
-                .Select(f => f.Address.Country)
-                .Distinct()
-                .OrderBy(c => c)
-                .Select(c => new SelectListItem
-                {
-                    Value = c,
-                    Text = c
-                })
-                .ToList();
+            .Where(f => f?.Address?.Country != null)
+            .Select(f => f.Address.Country)
+            .Distinct()
+            .OrderBy(c => c)
+            .Select(c => new SelectListItem
+            {
+                Value = c,
+                Text = c
+            })
+            .ToList();
 
         viewModel.Countries.Insert(0, new SelectListItem
         {
             Value = "NoAddress",
             Text = "Saknar adress"
         });
-
-        return View(viewModel);
     }
 
     private void UpdatePagination(ListOfFriendsViewModel viewModel)

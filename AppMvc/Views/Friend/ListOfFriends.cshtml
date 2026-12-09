@@ -6,7 +6,7 @@
 <div class="page-content">
     <h2 class="mb-4">Vänner per land</h2>
 
-    <form asp-controller="Friend" asp-action="ListOfFriends" method="get" novalidate>
+    <form asp-action="ListOfFriends" method="post" novalidate>
         <div class="mb-3">
             <label for="useSeeds">Använd seedad data</label>
             <input asp-for="UseSeeds" type="checkbox" id="useSeeds" class="form-check-input">
@@ -30,9 +30,10 @@
                     @foreach (var item in Model.Friends)
                     {
                         <div class="mb-2">
-                            <a asp-controller="Friend" asp-action="ViewFriend" asp-route-id="@item.FriendId">
+                            <a asp-page="/ViewFriend" asp-route-id="@item.FriendId">
                                 @item.FirstName @item.LastName
                             </a>
+                            - @(item.Address?.Country ?? "Saknar adress")
                         </div>
                     }
                 }
@@ -40,26 +41,27 @@
             <nav>
                 <ul class="pagination">
                     <li class="page-item">
-                        <a class="page-link" asp-controller="Friend" asp-action="ListOfFriends"
-                           asp-route-pagenr="@Model.PreviousPageNr" asp-route-country="@Model.Country">
+                        <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@Model.PreviousPageNr"
+                           asp-route-country="@Model.Country">
                             <span>&laquo;</span>
                         </a>
                     </li>
                     @for (int i = 0; i < Model.NrOfVisiblePages; i++)
                     {
                         <li class="page-item">
-                            <a class="page-link" asp-controller="Friend" asp-action="ListOfFriends" asp-route-pagenr="@i"
-                               asp-route-country="@Model.Country">@(i + 1)</a>
-                        </li>
-                    }
-                    <li class="page-item">
-                        <a class="page-link" asp-controller="Friend" asp-action="ListOfFriends"
-                           asp-route-pagenr="@Model.NextPageNr" asp-route-country="@Model.Country">
-                            <span>&raquo;</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </form>
+                            <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@i"
+                               asp-route-country="@Model.Country">@(i +
+                                                                                                                            1)</a>
+                </li>
+            }
+            <li class="page-item">
+                <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@Model.NextPageNr"
+                   asp-route-country="@Model.Country">
+                    <span>&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+</form>
 </div>

@@ -34,6 +34,7 @@
                             <a asp-page="/ViewFriend" asp-route-id="@item.FriendId">
                                 @item.FirstName @item.LastName
                             </a>
+                            - @(item.Address?.Country ?? "Saknar adress")
                         </div>
                     }
                 }
