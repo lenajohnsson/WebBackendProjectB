@@ -51,18 +51,17 @@
                     {
                         <li class="page-item">
                             <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@i"
-                               asp-route-country="@Model.Country">@(i +
-                                                                                                                            1)</a>
-                </li>
-            }
-            <li class="page-item">
-                <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@Model.NextPageNr"
-                   asp-route-country="@Model.Country">
-                    <span>&raquo;</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</div>
-</form>
+                               asp-route-country="@Model.Country">@(i + 1)</a>
+                        </li>
+                    }
+                    <li class="page-item">
+                        <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@Model.NextPageNr"
+                           asp-route-country="@Model.Country">
+                            <span>&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </form>
 </div>

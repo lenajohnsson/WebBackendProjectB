@@ -27,8 +27,6 @@ public class FriendController : Controller
     [HttpPost]
     public async Task<IActionResult> ListOfFriendsPost(ListOfFriendsViewModel viewModel)
     {
-        viewModel.ThisPageNr = 0;
-
         await LoadFriends(viewModel);
 
         await GetCountries(viewModel);

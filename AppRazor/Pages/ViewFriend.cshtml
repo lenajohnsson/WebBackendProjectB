@@ -5,7 +5,14 @@
 }
 
 <div class="page-content">
-    <h2 class="mb-4">@Model.Friend.FirstName @Model.Friend.LastName</h2>
+    <div class="mb-4">
+        <h2>@Model.Friend.FirstName @Model.Friend.LastName</h2>
+        <p class="mb-1">E-post: @Model.Friend.Email</p>
+        @if (@Model.Friend.Birthday is not null)
+        {
+            <p class="mb-1">Födelsedag: @Model.Friend.Birthday.Value.ToString("yyyy-MM-dd")</p>
+        }
+    </div>
 
     <div>
         <div class="mb-3">
