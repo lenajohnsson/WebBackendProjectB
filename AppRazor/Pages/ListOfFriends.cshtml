@@ -28,13 +28,13 @@
             <div class="mb-5">
                 @if (@Model.Friends is not null)
                 {
-                    @foreach (var item in Model.Friends)
+                    @foreach (var friend in Model.Friends)
                     {
                         <div class="mb-2">
-                            <a asp-page="/ViewFriend" asp-route-id="@item.FriendId">
-                                @item.FirstName @item.LastName
+                            <a asp-page="/ViewFriend" asp-route-friendId="@friend.FriendId">
+                                @friend.FirstName @friend.LastName
                             </a>
-                            - @(item.Address?.Country ?? "Saknar adress")
+                            - @(friend.Address?.Country ?? "Saknar adress")
                         </div>
                     }
                 }

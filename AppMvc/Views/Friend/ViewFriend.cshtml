@@ -1,0 +1,55 @@
+@model AppMvc.Models.ViewFriendViewModel
+@{
+    ViewData[index: "Title"] = "View Friend";
+}
+
+<div class="page-content">
+    <h2 class="mb-4">@Model.Friend.FirstName @Model.Friend.LastName</h2>
+
+    <div>
+        <div class="mb-3">
+            <h3>Adress</h3>
+            @if (@Model.Friend.Address is not null)
+            {
+                <p class="mb-1">@Model.Friend.Address.StreetAddress</p>
+                <p class="mb-1">@Model.Friend.Address.ZipCode @Model.Friend.Address.City</p>
+                <p class="mb-1">@Model.Friend.Address.Country</p>
+            }
+            else
+            {
+                <p>@Model.Friend.FirstName @Model.Friend.LastName har ingen adress</p>
+            }
+        </div>
+        <div class="mb-3">
+            <h3>Husdjur</h3>
+            @if (Model.Friend.Pets?.Any() == true)
+            {
+                @foreach (var pet in Model.Friend.Pets)
+                {
+                    <p class="mb-1">@pet.Name The @pet.Mood @pet.Kind</p>
+                }
+            }
+            else
+            {
+                <p>@Model.Friend.FirstName @Model.Friend.LastName har inga husdjur</p>
+            }
+        </div>
+        <div class="mb-3">
+            <h3>Favoritcitat</h3>
+            @if (Model.Friend.Quotes?.Any() == true)
+            {
+                @foreach (var quote in Model.Friend.Quotes)
+                {
+                    <div class="mb-2">
+                        <p class="mb-1">@quote.QuoteText</p>
+                        <p>-@quote.Author</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>@Model.Friend.FirstName @Model.Friend.LastName har inga favoritcitat</p>
+            }
+        </div>
+    </div>
+</div>

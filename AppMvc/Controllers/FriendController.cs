@@ -36,6 +36,21 @@ public class FriendController : Controller
         return View("ListOfFriends", viewModel);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> ViewFriend(Guid friendId)
+    {
+        Guid _friendId = friendId;
+
+        var friend = await _friendsService.ReadFriendAsync(_friendId, false);
+
+        var viewModel = new ViewFriendViewModel()
+        {
+            Friend = friend.Item
+        };
+
+        return View(viewModel);
+    }
+
     private async Task LoadFriends(ListOfFriendsViewModel viewModel)
     {
         var response = await _friendsService.ReadFriendsAsync(viewModel.UseSeeds, false, null, 0, int.MaxValue);

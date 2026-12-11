@@ -30,7 +30,7 @@
                     @foreach (var item in Model.Friends)
                     {
                         <div class="mb-2">
-                            <a asp-page="/ViewFriend" asp-route-id="@item.FriendId">
+                            <a asp-controller="Friend" asp-action="ViewFriend" asp-route-friendId="@item.FriendId">
                                 @item.FirstName @item.LastName
                             </a>
                             - @(item.Address?.Country ?? "Saknar adress")
