@@ -22,6 +22,11 @@ body {
   margin-top: 5rem;
 }
 
+.edit-friend-field label {
+  display: inline-block;
+  width: 5rem;
+}
+
 .navbar {
   padding-top: 2rem;
   padding-bottom: 0;
@@ -45,7 +50,7 @@ body {
   border-color: #1c6359;
 }
 
-button, .input-box {
+button, input {
   padding: 0.2rem 0.8rem;
   border-radius: 10px;
   background-color: #d5fff9;

@@ -1,7 +1,7 @@
 @page
 @model ViewFriendModel
 @{
-    ViewData[index: "Title"] = "View Friend";
+    ViewData[index: "Title"] = @Model.Friend.FirstName;
 }
 
 <div class="page-content">
@@ -12,6 +12,7 @@
         {
             <p class="mb-1">Födelsedag: @Model.Friend.Birthday.Value.ToString("yyyy-MM-dd")</p>
         }
+        <a asp-page="/Members/EditFriend" asp-route-friendId="@Model.Friend.FriendId" type="button">Redigera</a>
     </div>
 
     <div>
