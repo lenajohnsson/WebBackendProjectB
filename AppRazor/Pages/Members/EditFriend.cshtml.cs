@@ -22,13 +22,10 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnGetAsync(Guid? friendId)
         {
-            if (friendId.HasValue)
-            {
-                FriendId = friendId.Value;
-                var friend = await _friendsService.ReadFriendAsync(friendId.Value, false);
+            FriendId = friendId.Value;
+            var friend = await _friendsService.ReadFriendAsync(friendId.Value, false);
 
-                FriendInput = new FriendIM(friend.Item);
-            }
+            FriendInput = new FriendIM(friend.Item);
 
             return Page();
         }

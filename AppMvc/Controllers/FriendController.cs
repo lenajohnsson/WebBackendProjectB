@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using AppMvc.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using AppMvc.SeidoHelpers;
+using Models.DTO;
 
 namespace AppMvc.Controllers;
 
@@ -47,6 +49,44 @@ public class FriendController : Controller
         };
 
         return View(viewModel);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditFriend(Guid? friendId)
+    {
+        var friend = await _friendsService.ReadFriendAsync(friendId.Value, false);
+
+        var viewModel = new EditFriendViewModel()
+        {
+            FriendId = friend.Item.FriendId,
+            FriendInput = new EditFriendViewModel.FriendIM(friend.Item)
+        };
+        return View(viewModel);
+
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Save(EditFriendViewModel viewModel)
+    {
+        string[] keys =
+        {
+            "FriendInput.FirstName",
+            "FriendInput.LastName",
+            "FriendInput.Birthday"
+        };
+
+        if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
+        {
+            viewModel.ValidationResult = validationResult;
+            return View("EditFriend", viewModel);
+        }
+
+        var friend = (await _friendsService.ReadFriendAsync(viewModel.FriendId, false)).Item;
+        friend = viewModel.FriendInput.UpdateModel(friend);
+        await _friendsService.UpdateFriendAsync(new FriendCuDto(friend));
+
+        return RedirectToAction("ViewFriend", new { friendId = viewModel.FriendId });
     }
 
     private async Task LoadFriends(ListOfFriendsViewModel viewModel)

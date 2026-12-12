@@ -22,11 +22,6 @@ body {
   margin-top: 5rem;
 }
 
-.edit-friend-field label {
-  display: inline-block;
-  width: 5rem;
-}
-
 .navbar {
   padding-top: 2rem;
   padding-bottom: 0;
@@ -48,6 +43,11 @@ body {
 .form-check-input:enabled {
   background-color: #b1f8ef;
   border-color: #1c6359;
+}
+
+.edit-friend-field label {
+  display: inline-block;
+  width: 5rem;
 }
 
 button, input {

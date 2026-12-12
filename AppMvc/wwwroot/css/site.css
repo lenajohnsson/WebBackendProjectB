@@ -49,7 +49,12 @@ body {
   border-color: #1c6359;
 }
 
-button, .select-box {
+.edit-friend-field label {
+  display: inline-block;
+  width: 5rem;
+}
+
+button, input, .select-box {
   padding-inline: 0.8rem;
   border-radius: 10px;
   background-color: #d5fff9;

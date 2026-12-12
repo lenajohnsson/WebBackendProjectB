@@ -7,10 +7,8 @@ public class SeedViewModel
 {
     public int NrOfFriends { get; set; }
 
-    [BindProperty]
     [Required(ErrorMessage = "Ange antal vänner att seeda")]
     public int NrOfItemsToSeed { get; set; } = 10;
 
-    [BindProperty]
     public bool RemoveSeeds { get; set; } = true;
 }

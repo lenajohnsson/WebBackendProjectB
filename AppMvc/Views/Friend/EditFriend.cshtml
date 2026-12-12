@@ -1,0 +1,42 @@
+@model AppMvc.Models.EditFriendViewModel
+@{
+    ViewData[index: "Title"] = "Redigera vän";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="page-content">
+    <form method="post" novalidate>
+        <h2 class="mb-4">Redigera vän</h2>
+
+        <input type="hidden" asp-for="FriendId" />
+
+        <div>
+            @if (Model.ValidationResult.HasErrors)
+            {
+                @foreach (var item in Model.ValidationResult.ErrorMsgs)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @item
+                    </div>
+                }
+            }
+
+            <div class="edit-friend-field mb-2">
+                <label for="firstName">Förnamn*</label>
+                <input type="text" id="firstName" asp-for="FriendInput.FirstName" />
+                <span asp-validation-for="FriendInput.FirstName"></span>
+            </div>
+            <div class="edit-friend-field mb-2">
+                <label for="lastName">Efternamn*</label>
+                <input type="text" id="lastName" asp-for="FriendInput.LastName" />
+                <span asp-validation-for="FriendInput.LastName"></span>
+            </div>
+            <div class="edit-friend-field mb-4">
+                <label for="birthday">Födelsedag</label>
+                <input type="date" id="birthday" asp-for="FriendInput.Birthday" />
+                <span asp-validation-for="FriendInput.Birthday"></span>
+            </div>
+            <button type="submit" asp-controller="Friend" asp-action="Save">Spara</button>
+        </div>
+    </form>
+</div>

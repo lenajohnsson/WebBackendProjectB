@@ -6,12 +6,10 @@ namespace AppMvc.Models
 {
     public class ListOfFriendsViewModel
     {
-        [BindProperty]
         public bool UseSeeds { get; set; } = true;
         public List<IFriend> Friends { get; set; } = [];
         public int NrOfFriends { get; set; }
 
-        [BindProperty(SupportsGet = true)]
         public string? Country { get; set; }
         public List<SelectListItem> Countries { get; set; } = [];
 
