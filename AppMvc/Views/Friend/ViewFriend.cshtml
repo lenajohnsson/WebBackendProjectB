@@ -11,8 +11,7 @@
         {
             <p class="mb-1">Födelsedag: @Model.Friend.Birthday.Value.ToString("yyyy-MM-dd")</p>
         }
-        <a asp-controller="Friend" asp-action="EditFriend" asp-route-friendId="@Model.Friend.FriendId"
-           type="button">Redigera</a>
+        <a asp-controller="Friend" asp-action="EditFriend" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
     </div>
 
     <div>

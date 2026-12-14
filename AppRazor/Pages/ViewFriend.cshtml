@@ -28,6 +28,7 @@
             {
                 <p>@Model.Friend.FirstName @Model.Friend.LastName har ingen adress</p>
             }
+            <a asp-page="/Members/EditAddress" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
         </div>
         <div class="mb-3">
             <h3>Husdjur</h3>
