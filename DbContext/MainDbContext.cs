@@ -1,18 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 
-using Configuration;
 using Models.DTO;
 using DbModels;
-using Microsoft.Extensions.Hosting.Internal;
 using DbContext.Extensions;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Models.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace DbContext;
 
 //DbContext namespace is a fundamental EFC layer of the database context and is
 //used for all Database connection as well as for EFC CodeFirst migration and database updates 
-public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
+public class MainDbContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
 {
 #if DEBUG
     // remove password from connection string in debug mode
@@ -26,10 +26,8 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
     public DbSet<FriendDbM> Friends { get; set; }
     public DbSet<AddressDbM> Addresses { get; set; }
     public DbSet<PetDbM> Pets { get; set; }
-    public DbSet<QuoteDbM> Quotes { get; set; }    
+    public DbSet<QuoteDbM> Quotes { get; set; }
 
-    //User for login
-    public DbSet<UserDbM> Users { get; set; }
     #endregion
 
     #region constructors
@@ -53,7 +51,7 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
         modelBuilder.Entity<GstUsrInfoDbDto>().ToView("vwInfoDb", "gstusr").HasNoKey();
         modelBuilder.Entity<GstUsrInfoFriendsDto>().ToView("vwInfoFriends", "gstusr").HasNoKey();
         modelBuilder.Entity<GstUsrInfoPetsDto>().ToView("vwInfoPets", "gstusr").HasNoKey();
-        modelBuilder.Entity<GstUsrInfoQuotesDto>().ToView("vwInfoQuotes", "gstusr").HasNoKey();        
+        modelBuilder.Entity<GstUsrInfoQuotesDto>().ToView("vwInfoQuotes", "gstusr").HasNoKey();
         #endregion
 
         #region override modelbuilder
@@ -67,7 +65,7 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
             b.Navigation("AddressDbM");
         });
         #endregion
-        
+
         base.OnModelCreating(modelBuilder);
     }
 
@@ -75,7 +73,7 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
     public class SqlServerDbContext : MainDbContext
     {
         public SqlServerDbContext() { }
-        public SqlServerDbContext(DbContextOptions options) 
+        public SqlServerDbContext(DbContextOptions options)
             : base(options) { }
 
 
@@ -138,7 +136,7 @@ public class MainDbContext : Microsoft.EntityFrameworkCore.DbContext
     public class PostgresDbContext : MainDbContext
     {
         public PostgresDbContext() { }
-        public PostgresDbContext(DbContextOptions options) : base(options){ }
+        public PostgresDbContext(DbContextOptions options) : base(options) { }
 
 
         //Used only for CodeFirst Database Migration
