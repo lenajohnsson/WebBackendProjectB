@@ -11,4 +11,8 @@
     <ProjectReference Include="..\DbRepos\DbRepos.csproj" />
     <ProjectReference Include="..\Models\Models.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.0-rc.3.26522.148" />
+  </ItemGroup>
 </Project>
