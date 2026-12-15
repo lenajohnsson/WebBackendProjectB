@@ -10,7 +10,7 @@ namespace AppMvc.Models
         public List<IFriend> Friends { get; set; } = [];
         public int NrOfFriends { get; set; }
 
-        public string? Country { get; set; }
+        public string Country { get; set; }
         public List<SelectListItem> Countries { get; set; } = [];
 
         public int NrOfPages { get; set; }

@@ -9,8 +9,8 @@ namespace AppRazor.Pages
     {
         readonly IAdminService _service;
         readonly IFriendsService _friendsService;
-        public Models.DTO.GstUsrInfoAllDto? Info { get; set; }
-        public List<CountryFriendCount>? CountryFriendCounts { get; set; }
+        public Models.DTO.GstUsrInfoAllDto Info { get; set; }
+        public List<CountryFriendCount> CountryFriendCounts { get; set; }
 
         public FriendsOverviewModel(IAdminService service, IFriendsService friendsService)
         {

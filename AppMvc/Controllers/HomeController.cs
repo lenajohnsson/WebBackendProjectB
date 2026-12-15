@@ -30,7 +30,7 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
-    public async Task<IActionResult> FriendsPetsCities(string? country)
+    public async Task<IActionResult> FriendsPetsCities(string country)
     {
         var viewModel = new FriendsPetsCitiesViewModel()
         {
@@ -53,7 +53,7 @@ public class HomeController : Controller
             .ToList();
     }
 
-    private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string? country)
+    private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string country)
     {
         var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
 

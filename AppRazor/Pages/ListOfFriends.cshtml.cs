@@ -16,7 +16,7 @@ namespace AppRazor.Pages
         public int NrOfFriends { get; set; }
 
         [BindProperty(SupportsGet = true)]
-        public string? Country { get; set; }
+        public string Country { get; set; }
         public List<SelectListItem> Countries { get; set; } = [];
 
         public int NrOfPages { get; set; }
