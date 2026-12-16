@@ -10,10 +10,12 @@ namespace AppMvc.Controllers;
 public class FriendController : Controller
 {
     readonly IFriendsService _friendsService;
+    readonly IAddressesService _addressesService;
 
-    public FriendController(IFriendsService friendsService)
+    public FriendController(IFriendsService friendsService, IAddressesService addressesService)
     {
         _friendsService = friendsService;
+        _addressesService = addressesService;
     }
 
     [HttpGet]
@@ -27,6 +29,7 @@ public class FriendController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> ListOfFriendsPost(ListOfFriendsViewModel viewModel)
     {
         await LoadFriends(viewModel);
@@ -67,7 +70,7 @@ public class FriendController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Save(EditFriendViewModel viewModel)
+    public async Task<IActionResult> SaveFriend(EditFriendViewModel viewModel)
     {
         string[] keys =
         {
@@ -75,6 +78,11 @@ public class FriendController : Controller
             "FriendInput.LastName",
             "FriendInput.Birthday"
         };
+
+        if (viewModel.FriendInput.Birthday > DateTime.Today)
+        {
+            ModelState.AddModelError("FriendInput.Birthday", "Födelsedagen kan inte vara i framtiden");
+        }
 
         if (!ModelState.IsValidPartially(out ModelValidationResult validationResult, keys))
         {
@@ -85,6 +93,58 @@ public class FriendController : Controller
         var friend = (await _friendsService.ReadFriendAsync(viewModel.FriendId, false)).Item;
         friend = viewModel.FriendInput.UpdateModel(friend);
         await _friendsService.UpdateFriendAsync(new FriendCuDto(friend));
+
+        return RedirectToAction("ViewFriend", new { friendId = viewModel.FriendId });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditAddress(Guid? friendId)
+    {
+        var friend = await _friendsService.ReadFriendAsync(friendId.Value, false);
+
+        var viewModel = new EditAddressViewModel
+        {
+            FriendId = friend.Item.FriendId
+        };
+
+        if (friend.Item.Address != null)
+        {
+            viewModel.AddressInput = new EditAddressViewModel.AddressIM(friend.Item.Address);
+            viewModel.AddressId = friend.Item.Address.AddressId;
+        }
+        else
+        {
+            viewModel.AddressInput = new EditAddressViewModel.AddressIM();
+        }
+
+        return View(viewModel);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SaveAddress(EditAddressViewModel viewModel)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View("EditAddress", viewModel);
+        }
+
+        if (viewModel.AddressId != Guid.Empty)
+        {
+            var address = (await _addressesService.ReadAddressAsync(viewModel.AddressId, false)).Item;
+            address = viewModel.AddressInput.UpdateModel(address);
+            await _addressesService.UpdateAddressAsync(new AddressCuDto(address));
+        }
+        else
+        {
+            var newAddress = await _addressesService.CreateAddressAsync(viewModel.AddressInput.CreateCuDto());
+            var friend = (await _friendsService.ReadFriendAsync(viewModel.FriendId, false)).Item;
+            var friendDto = new FriendCuDto(friend)
+            {
+                AddressId = newAddress.Item.AddressId
+            };
+            await _friendsService.UpdateFriendAsync(friendDto);
+        }
 
         return RedirectToAction("ViewFriend", new { friendId = viewModel.FriendId });
     }

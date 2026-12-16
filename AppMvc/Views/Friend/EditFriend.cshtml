@@ -21,22 +21,22 @@
                 }
             }
 
-            <div class="edit-friend-field mb-2">
+            <div class="edit-field mb-2">
                 <label for="firstName">Förnamn*</label>
                 <input type="text" id="firstName" asp-for="FriendInput.FirstName" />
                 <span asp-validation-for="FriendInput.FirstName"></span>
             </div>
-            <div class="edit-friend-field mb-2">
+            <div class="edit-field mb-2">
                 <label for="lastName">Efternamn*</label>
                 <input type="text" id="lastName" asp-for="FriendInput.LastName" />
                 <span asp-validation-for="FriendInput.LastName"></span>
             </div>
-            <div class="edit-friend-field mb-4">
+            <div class="edit-field mb-4">
                 <label for="birthday">Födelsedag</label>
                 <input type="date" id="birthday" asp-for="FriendInput.Birthday" />
                 <span asp-validation-for="FriendInput.Birthday"></span>
             </div>
-            <button type="submit" asp-controller="Friend" asp-action="Save">Spara</button>
+            <button type="submit" asp-controller="Friend" asp-action="SaveFriend">Spara</button>
         </div>
     </form>
 </div>

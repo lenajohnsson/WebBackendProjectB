@@ -15,11 +15,14 @@ public class HomeController : Controller
         _service = service;
         _friendsService = friendsService;
     }
+
+    [HttpGet]
     public async Task<IActionResult> Index()
     {
         return View();
     }
 
+    [HttpGet]
     public async Task<IActionResult> FriendsOverview()
     {
         var viewModel = new FriendsOverviewViewModel()
@@ -30,6 +33,7 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
+    [HttpGet]
     public async Task<IActionResult> FriendsPetsCities(string country)
     {
         var viewModel = new FriendsPetsCitiesViewModel()

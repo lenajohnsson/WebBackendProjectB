@@ -23,6 +23,7 @@ public class SeedController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Seed(SeedViewModel svm)
     {
         if (svm.RemoveSeeds)
