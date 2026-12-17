@@ -8,7 +8,7 @@ public class SeedViewModel
     public int NrOfFriends { get; set; }
 
     [Required(ErrorMessage = "Ange antal vänner att seeda")]
-    public int NrOfItemsToSeed { get; set; } = 10;
+    public int NrOfItemsToSeed { get; set; } = 50;
 
     public bool RemoveSeeds { get; set; } = true;
 }
