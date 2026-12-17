@@ -18,7 +18,8 @@
                 @if (@countryFriend.Country != "Saknar adress")
                 {
                     <p class="mb-2">
-                        <a asp-page="/FriendsPetsCities" asp-route-country="@countryFriend.Country">@countryFriend.Country</a>
+                        <a asp-page="/FriendsPetsCities" asp-route-country="@countryFriend.Country"
+                           class="medium-text">@countryFriend.Country</a>
                         @countryFriend.FriendCount stycken vänner
                     </p>
                 }
