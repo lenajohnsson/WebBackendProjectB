@@ -11,11 +11,15 @@ public class FriendController : Controller
 {
     readonly IFriendsService _friendsService;
     readonly IAddressesService _addressesService;
+    readonly IPetsService _petsService;
+    readonly IQuotesService _quotesService;
 
-    public FriendController(IFriendsService friendsService, IAddressesService addressesService)
+    public FriendController(IFriendsService friendsService, IAddressesService addressesService, IPetsService petsService, IQuotesService quotesService)
     {
         _friendsService = friendsService;
         _addressesService = addressesService;
+        _petsService = petsService;
+        _quotesService = quotesService;
     }
 
     [HttpGet]
@@ -149,6 +153,24 @@ public class FriendController : Controller
         return RedirectToAction("ViewFriend", new { friendId = viewModel.FriendId });
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeletePet(Guid petId, Guid friendId)
+    {
+        await _petsService.DeletePetAsync(petId);
+
+        return RedirectToAction("ViewFriend", new { friendId });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteQuote(Guid quoteId, Guid friendId)
+    {
+        await _quotesService.DeleteQuoteAsync(quoteId);
+
+        return RedirectToAction("ViewFriend", new { friendId });
+    }
+
     private async Task LoadFriends(ListOfFriendsViewModel viewModel)
     {
         var response = await _friendsService.ReadFriendsAsync(viewModel.UseSeeds, false, null, 0, int.MaxValue);
@@ -206,6 +228,8 @@ public class FriendController : Controller
         viewModel.NextPageNr = viewModel.NrOfPages == 0
             ? 0
             : Math.Min(viewModel.NrOfPages - 1, viewModel.ThisPageNr + 1);
-        viewModel.NrOfVisiblePages = Math.Min(10, viewModel.NrOfPages);
+        viewModel.NrOfVisiblePages = Math.Min(4, viewModel.NrOfPages);
+        viewModel.FirstVisiblePage = Math.Min(Math.Max(0, viewModel.ThisPageNr - 2),
+                                    Math.Max(0, viewModel.NrOfPages - 4));
     }
 }

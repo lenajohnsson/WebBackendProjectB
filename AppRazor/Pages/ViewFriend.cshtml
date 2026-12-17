@@ -26,7 +26,7 @@
             }
             else
             {
-                <p>@Model.Friend.FirstName @Model.Friend.LastName har ingen adress</p>
+                <p class="mb-1">@Model.Friend.FirstName @Model.Friend.LastName har ingen adress</p>
             }
             <a asp-page="/Members/EditAddress" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
         </div>

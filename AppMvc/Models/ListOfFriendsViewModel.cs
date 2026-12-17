@@ -19,5 +19,6 @@ namespace AppMvc.Models
         public int PreviousPageNr { get; set; } = 0;
         public int NextPageNr { get; set; } = 0;
         public int NrOfVisiblePages { get; set; } = 0;
+        public int FirstVisiblePage { get; set; } = 0;
     }
 }

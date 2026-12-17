@@ -31,13 +31,23 @@ body {
   padding-bottom: 0;
 }
 
+a {
+  text-decoration: none;
+  color: #077062;
+  font-size: 0.9rem;
+}
+
+.medium-text {
+  font-size: 1.2rem;
+}
+
 .large-text {
   font-size: 1.4rem;
 }
 
 .form-check-input:checked {
-  background-color: #b1f8ef;
-  border-color: #1c6359;
+  background-color: #d5fff9;
+  border-color: #01443b;
 }
 
 .form-check-input:checked[type="checkbox"] {
@@ -45,8 +55,8 @@ body {
 }
 
 .form-check-input:enabled {
-  background-color: #b1f8ef;
-  border-color: #1c6359;
+  background-color: #d5fff9;
+  border-color: #01443b;
 }
 
 .edit-field label {
@@ -59,6 +69,13 @@ button, input, .select-box {
   border-radius: 10px;
   background-color: #d5fff9;
   border: 1px solid #01443b;
+}
+
+button.current-page {
+  background-color: #01443b;
+  color: #d5fff9;
+  border: 1px solid #d5fff9;
+  font-weight: bold;
 }
 
 li {
