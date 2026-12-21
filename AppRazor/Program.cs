@@ -2,6 +2,7 @@ using Configuration.Extensions;
 using DbContext.Extensions;
 using DbRepos;
 using Encryption.Extensions;
+using Models.Authorization;
 using Services;
 using Services.Interfaces;
 
@@ -29,6 +30,16 @@ builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =
     );
 });
 
+builder.Services.AddDefaultIdentity<User>(options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.SignIn.RequireConfirmedAccount = false;
+}).AddEntityFrameworkStores<DbContext.MainDbContext>();
+
+builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();
 builder.Services.AddScoped<AdminDbRepos>();
 builder.Services.AddScoped<AddressesDbRepos>();
 builder.Services.AddScoped<FriendsDbRepos>();

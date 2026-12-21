@@ -1,0 +1,36 @@
+@page
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@model AppRazor.Pages.Account.ConfirmEmailModel
+@{
+    ViewData[index: "Title"] = "Bekräfta epost";
+}
+
+<div class="page-content" id="register">
+    <h2>Bekräfta epost</h2>
+
+    @if (Model.ValidationResult.HasErrors)
+    {
+        <div>
+            @foreach (var item in Model.ValidationResult.ErrorMsgs)
+            {
+                <div class="alert alert-danger" role="alert">
+                    @item
+                </div>
+            }
+        </div>
+        <div>
+            <p>
+                Det uppstod problem vid bekräftelse av epost. Det har skickats ett nytt epostmeddelande för bekräftelse.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div>
+            <p>
+                Din epost är bekräftad och du kan nu logga in.
+            </p>
+        </div>
+    }
+
+</div>

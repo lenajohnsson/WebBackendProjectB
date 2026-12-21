@@ -1,0 +1,65 @@
+@page
+@model AppRazor.Pages.RegisterModel
+@{
+    ViewData[index: "Title"] = "Registrera";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="page-content" id="register">
+    <form class="needs-validation" method="post" novalidate>
+        <h2>Registrera</h2>
+        <p>
+            Om du registrerar dig som användare kan du redigera data i databasen
+        </p>
+
+        @if (Model.ValidationResult.HasErrors)
+        {
+            <div>
+                @foreach (var item in Model.ValidationResult.ErrorMsgs)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @item
+                    </div>
+                }
+            </div>
+        }
+
+        <div>
+            <div class="edit-field mb-2">
+                <label for="firstName">Förnamn*</label>
+                <input type="text" asp-for="RegUser.FirstName" id="firstName" value="@Model.RegUser.FirstName" />
+                <span asp-validation-for="RegUser.FirstName" class="invalid-feedback"></span>
+            </div>
+            <div class="edit-field mb-2">
+                <label for="lastName">Efternamn*</label>
+                <input type="text" asp-for="RegUser.LastName" id="lastName" value="@Model.RegUser.LastName" />
+                <span asp-validation-for="RegUser.LastName" class="invalid-feedback"></span>
+            </div>
+            <div class="edit-field mb-3">
+                <label for="email">Epost*</label>
+                <input type="text" asp-for="RegUser.Email" id="email" value="@Model.RegUser.Email" />
+                <span asp-validation-for="RegUser.Email" class="invalid-feedback"></span>
+            </div>
+            <div>
+                <div class="edit-field mb-2">
+                    <label for="password">Lösenord*</label>
+                    <input type="password" asp-for="RegUser.Password" id="password" />
+                    <span asp-validation-for="RegUser.Password" class="invalid-feedback"></span>
+                </div>
+                <div class="edit-field edit-field--confirm-password mb-4">
+                    <label for="confirmPassword">Bekräfta lösenord*</label>
+                    <input type="password" asp-for="RegUser.ConfirmPassword" id="confirmPassword" />
+                    <span asp-validation-for="RegUser.ConfirmPassword" class="invalid-feedback"></span>
+                </div>
+            </div>
+        </div>
+        <div>
+            <button type="submit">Registrera</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -60,6 +60,11 @@ a {
   width: 5rem;
 }
 
+.edit-field--confirm-password label,
+.edit-field--confirm-password input {
+  vertical-align: middle;
+}
+
 button, input, .select-box {
   padding: 0.2rem 0.8rem;
   border-radius: 10px;
