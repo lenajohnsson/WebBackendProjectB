@@ -18,7 +18,7 @@
             </div>
             <div>
                 <div class="d-flex mb-3">
-                    <select asp-for="Country" asp-items="Model.Countries" class="form-select me-3">
+                    <select asp-for="Country" asp-items="Model.Countries" class="select-box me-3">
                         <option value="">Alla vänner</option>
                     </select>
                 
@@ -31,10 +31,9 @@
                     @foreach (var friend in Model.Friends)
                     {
                         <div class="mb-2">
-                            <a asp-page="/ViewFriend" asp-route-friendId="@friend.FriendId">
+                            <a asp-page="/ViewFriend" asp-route-friendId="@friend.FriendId" class="medium-text">
                                 @friend.FirstName @friend.LastName
                             </a>
-                            - @(friend.Address?.Country ?? "Saknar adress")
                         </div>
                     }
                 }
@@ -47,9 +46,9 @@
                             <span>&laquo;</span>
                         </a>
                     </li>
-                    @for (int i = 0; i < Model.NrOfVisiblePages; i++)
+                    @for (int i = Model.FirstVisiblePage; i < Model.FirstVisiblePage + Model.NrOfVisiblePages; i++)
                     {
-                        <li class="page-item">
+                        <li class="page-item @(i == Model.ThisPageNr ? "active" : "")">
                             <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@i"
                                asp-route-country="@Model.Country">@(i + 1)</a>
                         </li>

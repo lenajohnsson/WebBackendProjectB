@@ -12,8 +12,8 @@ namespace AppRazor.Pages
         public int NrOfFriends { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Ange antal vänner att seeda")]
-        public int NrOfItemsToSeed { get; set; } = 10;
+        [Required]
+        public int NrOfItemsToSeed { get; set; } = 50;
 
         [BindProperty]
         public bool RemoveSeeds { get; set; } = true;

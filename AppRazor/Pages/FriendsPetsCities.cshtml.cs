@@ -9,9 +9,9 @@ namespace AppRazor.Pages
     {
         readonly IAdminService _service;
         readonly IFriendsService _friendsService;
-        public Models.DTO.GstUsrInfoAllDto? Info { get; set; }
-        public List<CityCount>? CityCounts { get; set; }
-        public string? Country { get; set; }
+        public Models.DTO.GstUsrInfoAllDto Info { get; set; }
+        public List<CityCount> CityCounts { get; set; }
+        public string Country { get; set; }
 
         public FriendsPetsCitiesModel(IAdminService service, IFriendsService friendsService)
         {
@@ -19,7 +19,7 @@ namespace AppRazor.Pages
             _friendsService = friendsService;
         }
 
-        public async Task<IActionResult> OnGetAsync(string? country)
+        public async Task<IActionResult> OnGetAsync(string country)
         {
             Info = (await _service.GuestInfoAsync()).Item;
             Country = country;
@@ -27,7 +27,7 @@ namespace AppRazor.Pages
             return Page();
         }
 
-        private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string? country)
+        private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string country)
         {
             var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
 

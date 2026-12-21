@@ -15,11 +15,14 @@ public class HomeController : Controller
         _service = service;
         _friendsService = friendsService;
     }
+
+    [HttpGet]
     public async Task<IActionResult> Index()
     {
         return View();
     }
 
+    [HttpGet]
     public async Task<IActionResult> FriendsOverview()
     {
         var viewModel = new FriendsOverviewViewModel()
@@ -30,7 +33,8 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
-    public async Task<IActionResult> FriendsPetsCities(string? country)
+    [HttpGet]
+    public async Task<IActionResult> FriendsPetsCities(string country)
     {
         var viewModel = new FriendsPetsCitiesViewModel()
         {
@@ -53,7 +57,7 @@ public class HomeController : Controller
             .ToList();
     }
 
-    private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string? country)
+    private async Task<List<CityCount>> GetFriendPetCountsByCityAsync(string country)
     {
         var allFriends = await _friendsService.ReadFriendsAsync(true, false, null, 0, int.MaxValue);
 

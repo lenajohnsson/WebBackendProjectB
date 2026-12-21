@@ -27,13 +27,23 @@ body {
   padding-bottom: 0;
 }
 
+a {
+  text-decoration: none;
+  color: #077062;
+  font-size: 0.9rem;
+}
+
 .medium-text {
+  font-size: 1.2rem;
+}
+
+.large-text {
   font-size: 1.4rem;
 }
 
 .form-check-input:checked {
-  background-color: #b1f8ef;
-  border-color: #1c6359;
+  background-color: #ddc3dc;
+  border-color: #460261;
 }
 
 .form-check-input:checked[type="checkbox"] {
@@ -41,18 +51,31 @@ body {
 }
 
 .form-check-input:enabled {
-  background-color: #b1f8ef;
-  border-color: #1c6359;
+  background-color: #f8e3f7;
+  border-color: #460261;
 }
 
-.edit-friend-field label {
+.edit-field label {
   display: inline-block;
   width: 5rem;
 }
 
-button, input {
+button, input, .select-box {
   padding: 0.2rem 0.8rem;
   border-radius: 10px;
-  background-color: #d5fff9;
-  border: 1px solid #01443b;
+  background-color: #f8e3f7;
+  border: 1px solid #460261;
+}
+
+.pagination .page-item .page-link {
+  background-color: #f8e3f7;
+  color: #460261;
+  border: 1px solid #460261;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #460261;
+  color: #f8e3f7;
+  border: 1px solid #f8e3f7;
+  font-weight: bold;
 }

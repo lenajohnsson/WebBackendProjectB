@@ -1,0 +1,53 @@
+@page
+@model EditAddressModel
+@{
+    ViewData[index: "Title"] = "Redigera adress";
+}
+
+<div class="page-content">
+    <form method="post" novalidate>
+        <h2 class="mb-4">Redigera adress</h2>
+
+        <input type="hidden" asp-for="FriendId" />
+        <input type="hidden" asp-for="AddressId" />
+
+        <div>
+            @if (!ModelState.IsValid)
+            {
+                @foreach (var item in ModelState.Values.SelectMany(e => e.Errors))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @item.ErrorMessage
+                    </div>
+                }
+            }
+
+            <div class="edit-field mb-2">
+                <label for="streetAddress">Postadress*</label>
+                <input type="text" id="streetAddress" asp-for="AddressInput.StreetAddress" />
+                <span asp-validation-for="AddressInput.StreetAddress"></span>
+            </div>
+            <div class="edit-field mb-2">
+                <label for="zipCode">Postnummer*</label>
+                <input type="text" id="zipCode" asp-for="AddressInput.ZipCode" />
+                <span asp-validation-for="AddressInput.ZipCode"></span>
+            </div>
+            <div class="edit-field mb-2">
+                <label for="city">Stad*</label>
+                <input type="text" id="city" asp-for="AddressInput.City" />
+                <span asp-validation-for="AddressInput.City"></span>
+            </div>
+            <div class="edit-field mb-4">
+                <label for="country">Land*</label>
+                <input type="text" id="country" asp-for="AddressInput.Country" />
+                <span asp-validation-for="AddressInput.Country"></span>
+            </div>
+            <button type="submit">Spara</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

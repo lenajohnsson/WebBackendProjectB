@@ -10,8 +10,10 @@ namespace AppRazor.Pages
     public class EditFriendModel : PageModel
     {
         readonly IFriendsService _friendsService;
+
         [BindProperty]
         public Guid FriendId { get; set; }
+
         [BindProperty]
         public FriendIM FriendInput { get; set; }
 

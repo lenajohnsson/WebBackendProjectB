@@ -16,7 +16,7 @@ namespace AppRazor.Pages
         public int NrOfFriends { get; set; }
 
         [BindProperty(SupportsGet = true)]
-        public string? Country { get; set; }
+        public string Country { get; set; }
         public List<SelectListItem> Countries { get; set; } = [];
 
         public int NrOfPages { get; set; }
@@ -25,6 +25,7 @@ namespace AppRazor.Pages
         public int PreviousPageNr { get; set; } = 0;
         public int NextPageNr { get; set; } = 0;
         public int NrOfVisiblePages { get; set; } = 0;
+        public int FirstVisiblePage { get; set; } = 0;
 
         public ListOfFriendsModel(IFriendsService friendService)
         {
@@ -109,7 +110,8 @@ namespace AppRazor.Pages
             NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
             PreviousPageNr = Math.Max(0, ThisPageNr - 1);
             NextPageNr = Math.Min(NrOfPages - 1, ThisPageNr + 1);
-            NrOfVisiblePages = Math.Min(10, NrOfPages);
+            NrOfVisiblePages = Math.Min(4, NrOfPages);
+            FirstVisiblePage = Math.Min(Math.Max(0, ThisPageNr - 2), Math.Max(0, NrOfPages - 4));
         }
     }
 }
