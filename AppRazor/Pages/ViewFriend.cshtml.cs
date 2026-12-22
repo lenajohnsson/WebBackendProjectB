@@ -29,6 +29,11 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeletePetAsync(Guid petId, Guid friendId)
         {
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                return Challenge();
+            }
+
             await _petsService.DeletePetAsync(petId);
 
             await ReloadListAsync(friendId);
@@ -37,6 +42,11 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeleteQuoteAsync(Guid quoteId, Guid friendId)
         {
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                return Challenge();
+            }
+
             await _quotesService.DeleteQuoteAsync(quoteId);
 
             await ReloadListAsync(friendId);

@@ -9,7 +9,10 @@ using Services.Interfaces;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(option =>
+{
+    option.Conventions.AuthorizeFolder("/Members");
+});
 
 builder.Configuration.AddSecrets(builder.Environment);
 
@@ -41,9 +44,9 @@ builder.Services.AddDefaultIdentity<User>(options =>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.LoginPath = "/Account/Login";
-    options.AccessDeniedPath = "/Account/Login";
-    options.LogoutPath = "/Account/Logout";
+    options.LoginPath = "/Account/UserLogin/Login";
+    options.AccessDeniedPath = "/Account/UserLogin/Login";
+    options.LogoutPath = "/Account/UserLogin/Logout";
     options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
     options.SlidingExpiration = true;
     options.Cookie.HttpOnly = true;
