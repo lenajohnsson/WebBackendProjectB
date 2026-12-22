@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Models.Authorization;
 
-namespace AppRazor.Pages.Account
+namespace AppRazor.Pages.Account.UserRegister
 {
     public class ConfirmEmailModel : PageModel
     {
@@ -42,7 +42,7 @@ namespace AppRazor.Pages.Account
                 var codeNew = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                 codeNew = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
 
-                var callbackUrl = Url.Page("/Account/ConfirmEmail", pageHandler: null,
+                var callbackUrl = Url.Page("/Account/UserRegister/ConfirmEmail", pageHandler: null,
                     values: new { userId = userId, code = code, returnUrl = returnUrl }, protocol: Request.Scheme);
 
                 await _emailSender.SendEmailAsync(user.Email, "Bekräfta din epost",

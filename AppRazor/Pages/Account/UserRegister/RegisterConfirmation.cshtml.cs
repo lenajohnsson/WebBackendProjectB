@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace AppRazor.Pages
+namespace AppRazor.Pages.Account.UserRegister
 {
     public class RegisterConfirmationModel : PageModel
     {

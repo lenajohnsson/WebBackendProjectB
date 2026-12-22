@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Models.Authorization;
 
-namespace AppRazor.Pages
+namespace AppRazor.Pages.Account.UserRegister
 {
     public class RegisterModel : PageModel
     {
@@ -45,7 +45,7 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostAsync()
         {
-            var returnUrl = Url.Content("~/Account/RegisterConfirmation");
+            var returnUrl = Url.Content("~/Account/UserRegister/RegisterConfirmation");
 
             if (!ModelState.IsValidPartially(out ModelValidationResult validationResult))
             {
@@ -65,7 +65,7 @@ namespace AppRazor.Pages
                 var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
 
-                var callbackUrl = Url.Page("/Account/ConfirmEmail", pageHandler: null,
+                var callbackUrl = Url.Page("/Account/UserRegister/ConfirmEmail", pageHandler: null,
                     values: new { userId, code, returnUrl }, protocol: Request.Scheme);
 
                 await _emailSender.SendEmailAsync(user.Email, "Bekräfta din epost",

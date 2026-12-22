@@ -1,0 +1,43 @@
+@page
+@model AppRazor.Pages.Account.UserLogin.LoginModel
+@{
+    ViewData[index: "Title"] = "Användare";
+}
+
+<div class="page-content">
+    <form method="post" class="needs-validation" novalidate>
+        <h2 class="mb-4">Logga in</h2>
+
+        @if (Model.ValidationResult.HasErrors)
+        {
+            <div>
+                @foreach (var item in Model.ValidationResult.ErrorMsgs)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @item
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="edit-field mb-2">
+            <label for="email">Epost*</label>
+            <input type="email" asp-for="LoginCreds.Email" id="email" />
+        </div>
+        <div class="edit-field mb-2">
+            <label for="password">Lösenord*</label>
+            <input type="password" asp-for="LoginCreds.Password" id="password" />
+        </div>
+        <div class="edit-field mb-3">
+            <label for="rememberMe">Kom ihåg mig</label>
+            <input type="checkbox" asp-for="LoginCreds.RememberMe" class="form-check-input" id="rememberMe" />
+        </div>
+        <div class="mb-4">
+            <button type="submit">Logga in</button>
+        </div>
+
+        <div>
+            <a asp-page="/Account/UserRegister/Register" class="medium-text">Registrera dig</a>
+        </div>
+    </form>
+</div>
