@@ -38,37 +38,36 @@
                 {
                     <div class="mb-3">
                         <p class="mb-1">@pet.Name The @pet.Mood @pet.Kind</p>
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <a href="#deletePetModal-@pet.PetId" data-bs-toggle="modal">
-                                Ta bort @pet.Name
-                            </a>
+                        
+                        <a href="#deletePetModal-@pet.PetId" data-bs-toggle="modal">
+                            Ta bort @pet.Name
+                        </a>
 
-                            <div class="modal fade" id="deletePetModal-@pet.PetId" tabindex="-1"
-                                 aria-labelledby="deletePetTitle-@pet.PetId" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-centered">
-                                    <div class="modal-content">
-                                        <div class="modal-header justify-content-center">
-                                            <p class="modal-title large-text" id="deletePetTitle-@pet.PetId">Bekräfta borttagning
-                                            </p>
-                                        </div>
+                        <div class="modal fade" id="deletePetModal-@pet.PetId" tabindex="-1"
+                             aria-labelledby="deletePetTitle-@pet.PetId" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header justify-content-center">
+                                        <p class="modal-title large-text" id="deletePetTitle-@pet.PetId">Bekräfta borttagning
+                                        </p>
+                                    </div>
 
-                                        <div class="modal-body text-center">
-                                            <p>Är du säker på att du vill ta bort @pet.Name?</p>
-                                        </div>
+                                    <div class="modal-body text-center">
+                                        <p>Är du säker på att du vill ta bort @pet.Name?</p>
+                                    </div>
 
-                                        <div class="modal-footer justify-content-evenly">
-                                            <button type="button" data-bs-dismiss="modal">Avbryt</button>
-                                            <form method="post" asp-page-handler="DeletePet">
-                                                <input type="hidden" name="petId" value="@pet.PetId" />
-                                                <input type="hidden" name="friendId" value="@Model.Friend.FriendId" />
-                                                <button type="submit">Ta bort</button>
-                                            </form>
-                                        </div>
+                                    <div class="modal-footer justify-content-evenly">
+                                        <button type="button" data-bs-dismiss="modal">Avbryt</button>
+                                        <form method="post" asp-page-handler="DeletePet">
+                                            <input type="hidden" name="petId" value="@pet.PetId" />
+                                            <input type="hidden" name="friendId" value="@Model.Friend.FriendId" />
+                                            <button type="submit">Ta bort</button>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
-                        }
+                        </div>
+                        
                     </div>
                 }
             }

@@ -2,6 +2,7 @@ using Configuration.Extensions;
 using DbContext.Extensions;
 using DbRepos;
 using Encryption.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Models.Authorization;
 using Services;
 using Services.Interfaces;
@@ -55,6 +56,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.Name = "GoodFriendAuth";
 });
 
+builder.Services.AddSingleton<IAuthorizationHandler, FriendAuthorizationHandler>();
 builder.Services.AddTransient<Microsoft.AspNetCore.Identity.UI.Services.IEmailSender, EmailService>();
 builder.Services.AddScoped<AdminDbRepos>();
 builder.Services.AddScoped<AddressesDbRepos>();

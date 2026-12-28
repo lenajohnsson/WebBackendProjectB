@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Models.Authorization;
 using Models.Interfaces;
 using Services.Interfaces;
 
@@ -10,14 +12,16 @@ namespace AppRazor.Pages
         readonly IFriendsService _friendService;
         readonly IPetsService _petsService;
         readonly IQuotesService _quotesService;
+        readonly IAuthorizationService _authService;
 
         public IFriend Friend { get; set; }
 
-        public ViewFriendModel(IFriendsService friendService, IPetsService petsService, IQuotesService quotesService)
+        public ViewFriendModel(IFriendsService friendService, IPetsService petsService, IQuotesService quotesService, IAuthorizationService authorizationService)
         {
             _friendService = friendService;
             _petsService = petsService;
             _quotesService = quotesService;
+            _authService = authorizationService;
         }
 
         public async Task<IActionResult> OnGetAsync(Guid friendId)
@@ -29,9 +33,11 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeletePetAsync(Guid petId, Guid friendId)
         {
-            if (User.Identity?.IsAuthenticated != true)
+            var pet = (await _petsService.ReadPetAsync(petId, true)).Item;
+            var result = await _authService.AuthorizeAsync(User, pet, CrudOperations.Delete);
+            if (!result.Succeeded)
             {
-                return Challenge();
+                return Forbid();
             }
 
             await _petsService.DeletePetAsync(petId);
@@ -42,9 +48,11 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeleteQuoteAsync(Guid quoteId, Guid friendId)
         {
-            if (User.Identity?.IsAuthenticated != true)
+            var quote = (await _quotesService.ReadQuoteAsync(quoteId, true)).Item;
+            var result = await _authService.AuthorizeAsync(User, quote, CrudOperations.Delete);
+            if (!result.Succeeded)
             {
-                return Challenge();
+                return Forbid();
             }
 
             await _quotesService.DeleteQuoteAsync(quoteId);
