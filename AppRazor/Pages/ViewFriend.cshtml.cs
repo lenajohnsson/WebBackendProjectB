@@ -33,8 +33,13 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeletePetAsync(Guid petId, Guid friendId)
         {
-            var pet = (await _petsService.ReadPetAsync(petId, true)).Item;
-            var result = await _authService.AuthorizeAsync(User, pet, CrudOperations.Delete);
+            var friend = (await _friendService.ReadFriendAsync(friendId, false)).Item;
+            if (friend.Pets?.Any(pets => pets.PetId == petId) != true)
+            {
+                return NotFound();
+            }
+
+            var result = await _authService.AuthorizeAsync(User, friend, CrudOperations.Delete);
             if (!result.Succeeded)
             {
                 return Forbid();
@@ -48,8 +53,13 @@ namespace AppRazor.Pages
 
         public async Task<IActionResult> OnPostDeleteQuoteAsync(Guid quoteId, Guid friendId)
         {
-            var quote = (await _quotesService.ReadQuoteAsync(quoteId, true)).Item;
-            var result = await _authService.AuthorizeAsync(User, quote, CrudOperations.Delete);
+            var friend = (await _friendService.ReadFriendAsync(friendId, false)).Item;
+            if (friend.Quotes?.Any(quote => quote.QuoteId == quoteId) != true)
+            {
+                return NotFound();
+            }
+
+            var result = await _authService.AuthorizeAsync(User, friend, CrudOperations.Delete);
             if (!result.Succeeded)
             {
                 return Forbid();
