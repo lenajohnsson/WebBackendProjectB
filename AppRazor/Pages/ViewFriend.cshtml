@@ -12,7 +12,10 @@
         {
             <p class="mb-1">Födelsedag: @Model.Friend.Birthday.Value.ToString("yyyy-MM-dd")</p>
         }
-        <a asp-page="/Members/EditFriend" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a asp-page="/Members/EditFriend" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
+        }
     </div>
 
     <div>
@@ -28,7 +31,10 @@
             {
                 <p class="mb-1">@Model.Friend.FirstName @Model.Friend.LastName har ingen adress</p>
             }
-            <a asp-page="/Members/EditAddress" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-page="/Members/EditAddress" asp-route-friendId="@Model.Friend.FriendId">Redigera</a>
+            }
         </div>
         <div class="mb-3">
             <h3>Husdjur</h3>
@@ -38,36 +44,37 @@
                 {
                     <div class="mb-3">
                         <p class="mb-1">@pet.Name The @pet.Mood @pet.Kind</p>
-                        
-                        <a href="#deletePetModal-@pet.PetId" data-bs-toggle="modal">
-                            Ta bort @pet.Name
-                        </a>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a href="#deletePetModal-@pet.PetId" data-bs-toggle="modal">
+                                Ta bort @pet.Name
+                            </a>
 
-                        <div class="modal fade" id="deletePetModal-@pet.PetId" tabindex="-1"
-                             aria-labelledby="deletePetTitle-@pet.PetId" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header justify-content-center">
-                                        <p class="modal-title large-text" id="deletePetTitle-@pet.PetId">Bekräfta borttagning
-                                        </p>
-                                    </div>
+                            <div class="modal fade" id="deletePetModal-@pet.PetId" tabindex="-1"
+                                 aria-labelledby="deletePetTitle-@pet.PetId" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header justify-content-center">
+                                            <p class="modal-title large-text" id="deletePetTitle-@pet.PetId">Bekräfta borttagning
+                                            </p>
+                                        </div>
 
-                                    <div class="modal-body text-center">
-                                        <p>Är du säker på att du vill ta bort @pet.Name?</p>
-                                    </div>
+                                        <div class="modal-body text-center">
+                                            <p>Är du säker på att du vill ta bort @pet.Name?</p>
+                                        </div>
 
-                                    <div class="modal-footer justify-content-evenly">
-                                        <button type="button" data-bs-dismiss="modal">Avbryt</button>
-                                        <form method="post" asp-page-handler="DeletePet">
-                                            <input type="hidden" name="petId" value="@pet.PetId" />
-                                            <input type="hidden" name="friendId" value="@Model.Friend.FriendId" />
-                                            <button type="submit">Ta bort</button>
-                                        </form>
+                                        <div class="modal-footer justify-content-evenly">
+                                            <button type="button" data-bs-dismiss="modal">Avbryt</button>
+                                            <form method="post" asp-page-handler="DeletePet">
+                                                <input type="hidden" name="petId" value="@pet.PetId" />
+                                                <input type="hidden" name="friendId" value="@Model.Friend.FriendId" />
+                                                <button type="submit">Ta bort</button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        
+                        }
                     </div>
                 }
             }
@@ -85,7 +92,7 @@
                     <div class="mb-3">
                         <p class="mb-1">@quote.QuoteText</p>
                         <p class="mb-1">-@quote.Author</p>
-                        @if (User.Identity?.IsAuthenticated == true)
+                        @if (User.Identity.IsAuthenticated)
                         {
                             <a href="#deleteQuoteModal-@quote.QuoteId" data-bs-toggle="modal">
                                 Ta bort citat

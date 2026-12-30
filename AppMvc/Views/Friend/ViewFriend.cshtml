@@ -4,7 +4,7 @@
 }
 
 <div class="page-content">
-    <div class="mb-4">
+    <div class="mb-3">
         <h2>@Model.Friend.FirstName @Model.Friend.LastName</h2>
         <p class="mb-1">E-post: @Model.Friend.Email</p>
         @if (@Model.Friend.Birthday is not null)
@@ -35,7 +35,7 @@
             {
                 @foreach (var pet in Model.Friend.Pets)
                 {
-                    <div class="mb-3">
+                    <div class="mb-2">
                         <p class="mb-1">@pet.Name The @pet.Mood @pet.Kind</p>
                         <a href="#deletePetModal-@pet.PetId" data-bs-toggle="modal">
                             Ta bort @pet.Name
@@ -80,7 +80,7 @@
             {
                 @foreach (var quote in Model.Friend.Quotes)
                 {
-                    <div class="mb-3">
+                    <div class="mb-2">
                         <p class="mb-1">@quote.QuoteText</p>
                         <p class="mb-1">-@quote.Author</p>
                         <a href="#deleteQuoteModal-@quote.QuoteId" data-bs-toggle="modal">

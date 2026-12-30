@@ -4,29 +4,29 @@
 }
 
 <div class="page-content">
-    <div>
-        <h2 class="mb-3">Vänner i Norden</h2>
-        @if (Model.CountryFriendCounts == null || Model.CountryFriendCounts.Count == 0)
+    
+    <h2 class="mb-3">Vänner i Norden</h2>
+
+    @if (Model.CountryFriendCounts == null || Model.CountryFriendCounts.Count == 0)
+    {
+        <p>Inga vänner</p>
+    }
+
+    @if (Model.CountryFriendCounts != null)
+    {
+        @foreach (var countryFriend in Model.CountryFriendCounts)
         {
-            <p>Inga vänner</p>
-        }
-        @if (Model.CountryFriendCounts != null)
-        {
-            @foreach (var countryFriend in Model.CountryFriendCounts)
+            @if (@countryFriend.Country != "saknar adress")
             {
-                @if (@countryFriend.Country != "Saknar adress")
+                <p class="mb-2"><a asp-controller="Home" asp-action="FriendsPetsCities" asp-route-country="@countryFriend.Country"
+                                       class="medium-text">@countryFriend.Country</a>
+                    @countryFriend.FriendCount stycken vänner</p>
+                }
+            else
                 {
-                    <p class="mb-2"><a asp-controller="Home" asp-action="FriendsPetsCities"
-                                           asp-route-country="@countryFriend.Country" class="medium-text">@countryFriend.Country</a>
-                        @countryFriend.FriendCount stycken vänner</p>
-                    }
-                    else
-                    {
-                        <p>
-                            @countryFriend.Country @countryFriend.FriendCount stycken vänner
-                        </p>
-                    }
+                    <p>@countryFriend.FriendCount stycken vänner @countryFriend.Country</p>
                 }
             }
-        </div>
+        }
+    
     </div>
